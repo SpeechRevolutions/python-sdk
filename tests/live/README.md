@@ -6,11 +6,12 @@ the same way the client is wrong, and then the suite is green while production
 is broken. These tests close that gap.
 
 ```sh
-SR_LIVE=1 SPEECHREVOLUTIONS_API_KEY=stt_... pytest tests/live -v -m "not slow"   # read-only
-SR_LIVE=1 SPEECHREVOLUTIONS_API_KEY=stt_... pytest tests/live -v                 # + real jobs
+SR_LIVE=1 SPEECHREVOLUTIONS_API_KEY=stt_... pytest tests/live -v -m "not slow"   # skips the slow tests; still creates jobs
+SR_LIVE=1 SPEECHREVOLUTIONS_API_KEY=stt_... pytest tests/live -v                 # everything
 ```
 
-Opt-in, because the non-read-only tests create **real, billable jobs**.
+Opt-in, because both commands create **real, billable jobs and streaming sessions**
+(the feature tests in `test_live_features.py` are not marked `slow`). Neither is read-only.
 
 ## Webhooks need a public tunnel
 

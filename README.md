@@ -208,7 +208,8 @@ session = client.stream(language="en", vocabulary=["Northwind"], on_event=on_eve
 | `transcription.partial` | `index`, `text`, `stable` (`text[:stable]` is settled), `audio_s` |
 | `final` | `index`, `text`, `start`, `end` |
 | `final.revised` | `index`, `text`: a better version of an earlier final |
-| `speech.started` / `turn.ended` | `audio_s` / `index`, `start`, `end`, `probability`, `forced` |
+| `speech.started` / `turn.ended` | `audio_s` / `index`, `start`, `end`, `probability` (may be `None`), `forced` |
+| `audio.committed` | `raw["through_ms"]`: audio before this point is safely received (the SDK uses it to trim its replay buffer; you can ignore it) |
 | `language.detected` | `language`, `index` (when no language was given) |
 | `voice_focus` | `active`: whether the stream is locked to the voiceprint |
 | `transcription.done` | `text`: all finals joined |
@@ -266,8 +267,9 @@ See `examples/` for a full submit/poll/webhook walkthrough.
 
 `SpeechRevolutions(max_retries=3, retry_backoff=0.5, proxies={"https": "..."})`.
 Transient 429/5xx/network errors are retried (honoring `Retry-After`). Errors are
-typed (`RateLimitError`, `AuthenticationError`, …) and carry `.status_code` and
-`.request_id` for correlating with support.
+typed (`RateLimitError`, `AuthenticationError`, …) and carry `.status_code`.
+`.request_id` is set only when the server sent a request id with the response;
+it is often `None`, so do not rely on it.
 
 ## Auth
 

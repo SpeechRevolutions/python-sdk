@@ -88,6 +88,11 @@ async def main() -> None:
     printer_task = asyncio.create_task(printer())
     result = await transcribe_with_progress("audio.mp3", store)
     await printer_task
+    # The printer stops as soon as the phase is "done", so print the final snapshot here.
+    # A short file finishes before any intermediate event arrives: expect just
+    # upload -> done for it, and a moving transcribe percentage for a long one.
+    snap = store.snapshot()
+    print(f"  [{snap['phase']:>10}] {snap['percent']:5.1f}%")
     print(f"\nDone — {len(result.text)} chars, {len(result.utterances)} utterances")
 
 

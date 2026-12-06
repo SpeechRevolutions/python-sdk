@@ -31,7 +31,9 @@ async def main(path: str) -> None:
             if event.type == "final":
                 print(f"[{event.start:.2f}-{event.end:.2f}] {event.text}")
             elif event.type == "turn.ended":
-                print(f"   (turn ended, p={event.probability})")
+                # probability may be None (the server does not always send one)
+                p = "n/a" if event.probability is None else f"{event.probability:.2f}"
+                print(f"   (turn ended, p={p}, forced={event.forced})")
         await feeder
 
 
