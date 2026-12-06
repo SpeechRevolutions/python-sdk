@@ -210,6 +210,7 @@ session = client.stream(language="en", vocabulary=["Northwind"], on_event=on_eve
 | `final.revised` | `index`, `text`: a better version of an earlier final |
 | `speech.started` / `turn.ended` | `audio_s` / `index`, `start`, `end`, `probability`, `forced` |
 | `language.detected` | `language`, `index` (when no language was given) |
+| `voice_focus` | `active`: whether the stream is locked to the voiceprint |
 | `transcription.done` | `text`: all finals joined |
 | `error` | `code`, `message` |
 

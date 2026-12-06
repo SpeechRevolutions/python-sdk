@@ -61,7 +61,7 @@ class TranscribeOptions:
     callback_url: str | None = None
     # Add-on: a summary (``Transcript.summary``) of the transcript. +$0.02 per audio hour.
     summarize: bool = False
-    # Add-on: strong profanity masked ("s***") in every output format. +$0.01 per audio hour.
+    # Add-on: strong profanity masked ("s***") in every output format. Free.
     filter_profanity: bool = False
     # Speaker-aware paragraphs in the JSON output (``Transcript.paragraphs``). Free.
     paragraphs: bool = False
@@ -72,12 +72,12 @@ class TranscribeOptions:
     # one, or left unnamed (``Transcript.speaker_names``). Needs ``speaker_labels``. +$0.02 per audio hour.
     known_speakers: list[str] | None = None
     # PII redaction in every output format: names, organisations, places, addresses, dates, account / card / phone /
-    # SSN / IP numbers. +$0.08 per audio hour. ``redact_pii_policies`` narrows the types (default all, see
+    # SSN / IP numbers. +$0.04 per audio hour. ``redact_pii_policies`` narrows the types (default all, see
     # ``PII_POLICIES``); ``redact_pii_sub`` is "entity_name" ("[PERSON_NAME]", default) or "hash" ("####").
     redact_pii: bool = False
     redact_pii_policies: list[str] | None = None
     redact_pii_sub: str | None = None
-    # Entity detection (``Transcript.entities``): the same types, typed and timed. +$0.08 per audio hour.
+    # Entity detection (``Transcript.entities``): the same types, typed and timed. +$0.04 per audio hour.
     entity_detection: bool = False
     # Keep fillers and false starts ("um", "I, I think") as spoken. None = the server default.
     verbatim: bool | None = None

@@ -438,10 +438,10 @@ class AsyncSpeechRevolutions:
         automatically; ``languages=["en", "ja"]`` narrows detection to the ones you expect.
         ``vocabulary``: names and terms to recognise (included in the streaming price).
         ``turn_detection``: ``{"threshold": 0.05-0.99, "max_silence_ms": 300-5000}`` tunes when a turn ends.
-        ``redact_pii``: redact personal information in finals before they arrive (+$0.12 per session hour;
+        ``redact_pii``: redact personal information in finals before they arrive (+$0.06 per session hour;
         ``redact_pii_policies`` / ``redact_pii_sub`` as in batch). Partials are not sent while it is on, unless
         ``include_partials=True`` (then they arrive unredacted).
-        ``voiceprint``: voice focus -- lock the stream to one enrolled voice (+$0.10 per session hour, billed only
+        ``voiceprint``: voice focus -- lock the stream to one enrolled voice (+$0.05 per session hour, billed only
         while a ``voice_focus`` event says ``active``). Get one with ``capture_voiceprint=True`` in an earlier
         session: ``StreamResult.voiceprint`` / ``.voiceprint_quality`` (capture again until ``ok``). You keep it.
         ``speaker_policy``: "prefer" (default: a different speaker is still transcribed when the enrolled one is
