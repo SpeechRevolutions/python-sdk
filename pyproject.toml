@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [{ name = "Speech Revolutions" }]
-keywords = ["speech-to-text", "stt", "transcription", "whisper", "asr", "streaming", "real-time", "diarization"]
+keywords = ["speech-to-text", "stt", "transcription", "asr", "streaming", "real-time", "diarization"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
