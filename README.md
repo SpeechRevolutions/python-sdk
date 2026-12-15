@@ -1,5 +1,7 @@
 # Speech Revolutions — Python SDK
 
+[![PyPI](https://img.shields.io/pypi/v/speechrevolutions)](https://pypi.org/project/speechrevolutions/) [![Python](https://img.shields.io/pypi/pyversions/speechrevolutions)](https://pypi.org/project/speechrevolutions/) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) · [Docs](https://docs.speechrevolutions.com)
+
 Official Python client for the [Speech Revolutions](https://www.speechrevolutions.com) speech-to-text API.
 
 ## Install
